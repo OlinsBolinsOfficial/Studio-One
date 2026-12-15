@@ -34,7 +34,7 @@ class ProjectAccessTest extends TestCase
 
         $this->actingAs($this->userFor($client))
             ->put("/projects/{$project->id}", ['title' => 'Changed'])
-            ->assertRedirect(route('projects.index'));
+           ->assertRedirect(route('projects.edit', $project));
 
         $this->assertDatabaseHas('projects', ['id' => $project->id, 'title' => 'Changed']);
     }

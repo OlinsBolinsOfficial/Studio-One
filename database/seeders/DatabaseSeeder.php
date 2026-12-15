@@ -9,16 +9,16 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $logo = DB::table('projects')->insertGetId(['title' => 'Logo design', 'description' => 'Logo for a cafe']);
-        $poster = DB::table('projects')->insertGetId(['title' => 'Poster series', 'description' => 'Posters for a festival']);
+        $logo = DB::table('projects')->insertGetId(['title' => 'Es esmu salāts', 'description' => 'Paldies par uzmanību']);
+        $poster = DB::table('projects')->insertGetId(['title' => 'Briesmonis', 'description' => 'Man ir bail']);
 
         DB::table('images')->insert([
-            ['project_id' => $logo, 'file_path' => 'images/logo.png', 'alt_text' => 'Cafe logo'],
-            ['project_id' => $poster, 'file_path' => 'images/poster.png', 'alt_text' => 'Festival poster'],
+            ['project_id' => $logo, 'file_path' => 'images/logo.png', 'alt_text' => 'Monstrs'],
+            ['project_id' => $poster, 'file_path' => 'images/poster.png', 'alt_text' => 'Hey Hey Hey'],
         ]);
 
         DB::table('contact_messages')->insert([
-            'name' => 'Anna', 'email' => 'anna@example.com', 'message' => 'I would like a quote.',
+            'name' => 'Cau', 'email' => 'Minins@rtu.lv', 'message' => 'Man ir loti bail',
         ]);
     }
 }

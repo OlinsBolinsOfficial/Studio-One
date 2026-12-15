@@ -20,4 +20,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/projects/{project}/edit', [ProjectController::class, 'edit'])->name('projects.edit')->can('update', 'project');
     Route::put('/projects/{project}', [ProjectController::class, 'update'])->name('projects.update')->can('update', 'project');
     Route::delete('/projects/{project}', [ProjectController::class, 'destroy'])->name('projects.destroy')->can('delete', 'project');
+    Route::delete('/projects/{project}/images/{image}', [ProjectController::class, 'destroyImage'])
+        ->name('projects.images.destroy')->scopeBindings()->can('update', 'project');
 });

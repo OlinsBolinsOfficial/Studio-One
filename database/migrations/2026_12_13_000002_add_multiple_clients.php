@@ -15,7 +15,7 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        // Existing content belongs to the original designer
+        
         $clientId = DB::table('clients')->insertGetId(['name' => 'Studio One']);
 
         foreach (['projects', 'contact_messages'] as $name) {
@@ -31,7 +31,7 @@ return new class extends Migration
             });
         }
 
-        // Access rights
+        
         Schema::table('users', function (Blueprint $table) {
             $table->foreignId('client_id')->nullable()->constrained();
             $table->string('role', 20)->default('editor');

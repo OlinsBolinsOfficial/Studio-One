@@ -17,7 +17,7 @@ class StudioUserSeeder extends Seeder
         User::forceCreate([
             'name' => 'Studio Editor',
             'email' => 'editor@studio.example',
-            'password' => 'password', // sample only
+            'password' => 'password', 
             'client_id' => DB::table('clients')->where('name', 'Studio One')->value('id'),
         ]);
     }

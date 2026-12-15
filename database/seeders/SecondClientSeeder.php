@@ -15,7 +15,7 @@ class SecondClientSeeder extends Seeder
         User::forceCreate([
             'name' => 'Second Editor',
             'email' => 'editor@second.example',
-            'password' => 'password', // sample only, hashed by the User model
+            'password' => 'password', 
             'client_id' => $clientId,
         ]);
 
